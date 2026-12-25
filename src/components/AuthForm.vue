@@ -85,9 +85,9 @@
 import { onMounted } from "vue";
 import { ref } from "vue";
 import { useRouter } from "vue-router";
-import { useAuthStore } from "../stores/auth";
+import { useAuthStore } from "@/stores/auth";
 
-import LocaleSelecter from "../components/LocaleSelecter.vue";
+import LocaleSelecter from "@/components/LocaleSelecter.vue";
 
 import { useI18n } from "vue-i18n";
 

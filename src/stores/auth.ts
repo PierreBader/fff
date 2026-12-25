@@ -1,12 +1,12 @@
-import { defineStore } from 'pinia';
-import { ref } from 'vue';
-import type { User, Session } from '@supabase/supabase-js';
-import { supabase } from 'boot/supabase';
+import { defineStore } from "pinia";
+import { ref } from "vue";
+import type { User, Session } from "@supabase/supabase-js";
+import { supabase } from "@/boot/supabase";
 
-export const useAuthStore = defineStore('auth', () => {
+export const useAuthStore = defineStore("auth", () => {
     const user = ref<User | null>(null);
     const session = ref<Session | null>(null);
-    const loading = ref(true);
+    const loading = ref(false);
 
     const init = async () => {
         const { data } = await supabase.auth.getSession();

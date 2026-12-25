@@ -2,7 +2,7 @@
     <q-page class="q-pa-md">
         <div class="q-pa-md q-gutter-sm">
             <q-input v-model="search" label="Rechercher" dense>
-                <template v-slot:prepend>
+                <template #prepend>
                     <q-icon name="search" />
                 </template>
             </q-input>
@@ -44,12 +44,14 @@
 
 <script setup lang="ts">
 import { ref, onMounted, watch, computed } from "vue";
-import { useEntitiesStore } from "../stores/entities";
-import type { Entity } from "../components/types";
+import { useEntitiesStore } from "@/stores/entities";
 import type { QTableColumn } from "quasar";
 import { useI18n } from "vue-i18n";
-
 import { useQuasar } from "quasar";
+
+import type { Database } from "@/types/database.types";
+
+export type Entity = Database["public"]["Tables"]["entities"]["Row"];
 
 const $q = useQuasar();
 
@@ -116,13 +118,6 @@ const columns = ref<QTableColumn<Entity>[]>([
         name: "action_zone",
         label: "Zone d'action",
         field: "action_zone",
-        align: "left",
-        sortable: true,
-    },
-    {
-        name: "likes",
-        label: "J'aime",
-        field: (row) => row.likes?.count,
         align: "left",
         sortable: true,
     },

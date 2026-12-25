@@ -1,5 +1,5 @@
-import { defineBoot } from '#q-app/wrappers';
-import { useAuthStore } from 'stores/auth';
+import { defineBoot } from "#q-app";
+import { useAuthStore } from "@/stores/auth";
 
 export default defineBoot(async () => {
     const authStore = useAuthStore();
