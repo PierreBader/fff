@@ -25,11 +25,21 @@
             <q-list v-if="authStore.user">
                 <q-item clickable to="/venues">
                     <q-item-section avatar>
-                        <q-icon name="school" />
+                        <q-icon name="nightlife" />
                     </q-item-section>
                     <q-item-section>
                         <q-item-label>{{ t("venues.entityName") }}</q-item-label>
                         <q-item-label caption>{{ t("venues.entityDescription") }}</q-item-label>
+                    </q-item-section>
+                </q-item>
+
+                <q-item clickable to="/artists">
+                    <q-item-section avatar>
+                        <q-icon name="mic" />
+                    </q-item-section>
+                    <q-item-section>
+                        <q-item-label>{{ t("artists.entityName") }}</q-item-label>
+                        <q-item-label caption>{{ t("artists.entityDescription") }}</q-item-label>
                     </q-item-section>
                 </q-item>
 
