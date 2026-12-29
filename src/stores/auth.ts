@@ -1,6 +1,6 @@
 import { defineStore } from "pinia";
-import { ref } from "vue";
-import type { User, Session } from "@supabase/supabase-js";
+import { computed, ref } from "vue";
+import type { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/boot/supabase";
 
 export const useAuthStore = defineStore("auth", () => {
@@ -20,7 +20,10 @@ export const useAuthStore = defineStore("auth", () => {
         });
     };
 
-    const signIn = async (email: string, password: string): Promise<boolean> => {
+    const signIn = async (
+        email: string,
+        password: string,
+    ): Promise<boolean> => {
         loading.value = true;
 
         const { error } = await supabase.auth.signInWithPassword({
@@ -38,7 +41,11 @@ export const useAuthStore = defineStore("auth", () => {
         return true;
     };
 
-    const signUp = async (email: string, password: string, fullName: string): Promise<boolean> => {
+    const signUp = async (
+        email: string,
+        password: string,
+        fullName: string,
+    ): Promise<boolean> => {
         loading.value = true;
 
         const { error } = await supabase.auth.signUp({
@@ -65,10 +72,21 @@ export const useAuthStore = defineStore("auth", () => {
         await supabase.auth.signOut();
     };
 
+    const isAdmin = computed(() => {
+        return user.value?.app_metadata?.role === "admin";
+    });
+
+    const isEditor = computed(() => {
+        return user.value?.app_metadata?.role === "editor" ||
+            user.value?.app_metadata?.role === "admin";
+    });
+
     return {
         user,
         session,
         loading,
+        isAdmin,
+        isEditor,
         init,
         signIn,
         signUp,

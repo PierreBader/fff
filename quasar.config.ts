@@ -116,7 +116,7 @@ export default defineConfig((ctx) => {
             // directives: [],
 
             // Quasar plugins
-            plugins: [],
+            plugins: ["Notify"],
         },
 
         // animations: 'all', // --- includes all animations
@@ -146,7 +146,6 @@ export default defineConfig((ctx) => {
             middlewares: [
                 "render", // keep this as last one
             ],
-
             // clientSideRenderingRoutes: [],
             // noPreloadTagRoutes: [],
             // manualStoreSerialization: true,

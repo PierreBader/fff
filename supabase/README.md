@@ -11,3 +11,5 @@ Run `supabase --help` to see what the CLI can do, or read the [local development
 ```
 .\node_modules\.bin\supabase.cmd gen types typescript --remote | Set-Content -Path "src/types/database.types.ts" -Encoding utf8
 ```
+
+
