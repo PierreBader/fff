@@ -6,7 +6,23 @@
                 <div class="text-grey-7">{{ t("venues.entityDescription") }}</div>
             </div>
 
-            <q-btn color="primary" icon="add" :label="t('venues.insert')" @click="openCreate" />
+            <div>
+                <q-btn
+                    color="primary"
+                    icon="add"
+                    v-if="isEditor"
+                    :label="t('venues.insert')"
+                    @click="openCreate"
+                />
+
+                <q-btn
+                    flat
+                    round
+                    icon="refresh"
+                    :loading="venueStore.loading"
+                    @click="venueStore.fetchVenues(true)"
+                />
+            </div>
         </div>
 
         <div class="row q-mb-md">
@@ -77,6 +93,7 @@
             <template #body-cell-actions="props">
                 <q-td :props="props">
                     <q-btn
+                        v-if="isEditor"
                         flat
                         round
                         dense
@@ -298,9 +315,11 @@ import { useQuasar } from "quasar";
 import { useI18n } from "vue-i18n";
 
 import { useVenueStore, type Venue, type VenueInsert } from "@/stores/venues";
+import { useAuthStore } from "@/stores/auth";
 
 const $q = useQuasar();
 const venueStore = useVenueStore();
+const authStore = useAuthStore();
 const { t } = useI18n();
 
 // Recherche
@@ -405,6 +424,10 @@ onMounted(async () => {
             message: t("venues.cannotLoadList"),
         });
     }
+});
+
+const isEditor = computed(() => {
+    return authStore.isEditor;
 });
 
 function openCreate() {

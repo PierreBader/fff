@@ -10,13 +10,6 @@
                 @click="router.push('/login')"
                 class="q-mt-md"
             />
-            <q-btn
-                v-else
-                label="Voir les entités"
-                color="primary"
-                @click="router.push('/entities')"
-                class="q-mt-md"
-            />
         </div>
     </q-page>
 </template>
@@ -24,10 +17,6 @@
 <script setup lang="ts">
 import { useRouter } from "vue-router";
 import { useAuthStore } from "@/stores/auth";
-
-import type { Database } from "@/types/database.types";
-
-export type Entity = Database["public"]["Tables"]["entities"]["Row"];
 
 const router = useRouter();
 const authStore = useAuthStore();

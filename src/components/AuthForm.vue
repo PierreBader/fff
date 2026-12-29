@@ -128,7 +128,7 @@ async function handleSignUp() {
     if (success) {
         alert(t("auth.confirmYourMail"));
         showSignUp.value = false;
-        await router.push("/entities");
+        await router.push("/");
     }
     loading.value = false;
 }

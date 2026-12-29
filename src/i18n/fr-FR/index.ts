@@ -41,8 +41,6 @@ export default {
         nameLabel: "Nom du lieu",
         nameMandatory: "Le nom est obligatoire",
         descriptionLabel: "Description",
-        pictureLargeURL: "URL de l'image principale",
-        thumbnailURL: "URL de la miniature",
     },
     users: {
         entityName: "Utilisateurs",
@@ -61,6 +59,21 @@ export default {
         cannotLoadList: "Impossible de charger les utilisateurs",
         updateSuccess: "Utilisateur modifié.",
         updateError: "Erreur lors de la modification",
+    },
+    artists: {
+        entityName: "Artistes",
+        entityDescription: "Liste des artistes",
+        noData: "Aucun artiste trouvé",
+        cannotLoadList: "Impossible de charger les artistes",
+        updateSuccess: "Artiste modifié.",
+        createSuccess: "Artiste créé.",
+        insert: "Ajouter un artiste",
+        search: "Rechercher un artiste...",
+        nameLabel: "Nom de l'artiste",
+        nameMandatory: "Le nom est obligatoire",
+        style: "Type / Genre",
+        styleMandatory: "Le type est obligatoire",
+        origin: "Origine",
     },
     common: {
         name: "Nom",
@@ -84,5 +97,7 @@ export default {
         instagram: "Instagram",
         songkick: "Songkick",
         bandsintown: "BandsInTown",
+        pictureLargeURL: "URL de l'image principale",
+        thumbnailURL: "URL de la miniature",
     },
 };
