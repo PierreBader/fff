@@ -37,7 +37,7 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       Record<never, never>,
       | '//(index)'
-      | '//entities'
+      | '//users/(index)'
       | '//venues/(index)'
     >,
     '//(index)': RouteRecordInfo<
@@ -47,9 +47,9 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
-    '//entities': RouteRecordInfo<
-      '//entities',
-      '/entities',
+    '//users/(index)': RouteRecordInfo<
+      '//users/(index)',
+      '/users',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -99,7 +99,7 @@ declare module 'vue-router/auto-routes' {
       routes:
         | '/'
         | '//(index)'
-        | '//entities'
+        | '//users/(index)'
         | '//venues/(index)'
       views:
         | 'default'
@@ -114,9 +114,9 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
-    'src/pages/index/entities.vue': {
+    'src/pages/index/users/(index).vue': {
       routes:
-        | '//entities'
+        | '//users/(index)'
       views:
         | never
       pathParamNames:
