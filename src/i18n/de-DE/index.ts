@@ -1,4 +1,3 @@
-
 export default {
     lang: {
         label: "Sprache",
@@ -44,6 +43,39 @@ export default {
         descriptionLabel: "Beschreibung",
         pictureLargeURL: "URL des Hauptbildes",
         thumbnailURL: "URL des Vorschaubildes",
+    },
+    users: {
+        entityName: "Benutzer",
+        entityDescription: "Benutzerliste",
+        noData: "Keine Benutzer gefunden",
+        roles: {
+            admin: "Administrator",
+            editor: "Bearbeiter",
+            reader: "Leser",
+        },
+        fullName: "Name",
+        email: "E-Mail-Adresse",
+        role: "Rolle",
+        active: "Benutzer aktiv",
+        createdAt: "Registrierung",
+        cannotLoadList: "Die Benutzerliste konnte nicht geladen werden",
+        updateSuccess: "Benutzer wurde aktualisiert.",
+        updateError: "Fehler beim Aktualisieren des Benutzers",
+    },
+    artists: {
+        entityName: "Künstler",
+        entityDescription: "Künstlerliste",
+        noData: "Keine Künstler gefunden",
+        cannotLoadList: "Die Künstler konnten nicht geladen werden",
+        updateSuccess: "Künstler wurde aktualisiert.",
+        createSuccess: "Künstler wurde erstellt.",
+        insert: "Künstler hinzufügen",
+        search: "Künstler suchen...",
+        nameLabel: "Name des Künstlers",
+        nameMandatory: "Der Name ist erforderlich",
+        style: "Typ / Genre",
+        styleMandatory: "Der Typ ist erforderlich",
+        origin: "Herkunft",
     },
     common: {
         name: "Name",

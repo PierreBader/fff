@@ -26,7 +26,7 @@ async function login() {
     try {
         await radar.value?.playLogoAnimation();
 
-        await router.push("/entities");
+        await router.push("/venues");
     } catch (error) {
         console.error(error);
     } finally {

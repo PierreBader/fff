@@ -1,222 +1,28 @@
-<script setup lang="ts">
-import { computed, onMounted, reactive, ref } from "vue";
-import { useQuasar } from "quasar";
-import { useI18n } from "vue-i18n";
-
-import { useVenueStore, type Venue, type VenueInsert } from "@/stores/venues";
-
-const $q = useQuasar();
-const venueStore = useVenueStore();
-const { t } = useI18n();
-
-// Recherche
-const filter = ref("");
-
-// Edition
-const dialogOpen = ref(false);
-const saving = ref(false);
-const editingId = ref<string | null>(null);
-
-const isEditing = computed(() => editingId.value !== null);
-
-const dialogTitle = computed(() => (isEditing.value ? t("venues.update") : t("venues.insert")));
-
-// Modèle du formulaire
-interface VenueForm {
-    name: string;
-    description: string;
-    picture_large_url: string;
-    thumbnail_url: string;
-    address_line_1: string;
-    address_line_2: string;
-    postal_code: string;
-    city: string;
-    region: string;
-    country: string;
-    country_code: string;
-    phone_number: string;
-    facebook_url: string;
-    instagram_url: string;
-    songkick_url: string;
-    bandsintown_url: string;
-}
-
-function emptyForm(): VenueForm {
-    return {
-        name: "",
-        description: "",
-        picture_large_url: "",
-        thumbnail_url: "",
-        address_line_1: "",
-        address_line_2: "",
-        postal_code: "",
-        city: "",
-        region: "",
-        country: "",
-        country_code: "",
-        phone_number: "",
-        facebook_url: "",
-        instagram_url: "",
-        songkick_url: "",
-        bandsintown_url: "",
-    };
-}
-
-const form = reactive<VenueForm>(emptyForm());
-
-const columns = [
-    {
-        name: "name",
-        label: t("common.name"),
-        field: (row: Venue) => row.name ?? "",
-        align: "left" as const,
-        sortable: true,
-    },
-    {
-        name: "city",
-        label: t("common.city"),
-        field: (row: Venue) => row.city ?? "",
-        align: "left" as const,
-        sortable: true,
-    },
-    {
-        name: "country",
-        label: t("common.country"),
-        field: (row: Venue) => row.country ?? "",
-        align: "left" as const,
-        sortable: true,
-    },
-    {
-        name: "phone",
-        label: t("common.phone"),
-        field: (row: Venue) => row.phone_number ?? "",
-        align: "left" as const,
-    },
-    {
-        name: "actions",
-        label: "",
-        field: "id",
-        align: "right" as const,
-    },
-];
-
-onMounted(async () => {
-    try {
-        await venueStore.fetchVenues();
-    } catch (error) {
-        console.error(error);
-
-        $q.notify({
-            type: "negative",
-            message: t("venues.cannotLoadList"),
-        });
-    }
-});
-
-function openCreate() {
-    editingId.value = null;
-    Object.assign(form, emptyForm());
-    dialogOpen.value = true;
-}
-
-function openEdit(venue: Venue) {
-    editingId.value = venue.id;
-
-    Object.assign(form, {
-        name: venue.name ?? "",
-        description: venue.description ?? "",
-        picture_large_url: venue.picture_large_url ?? "",
-        thumbnail_url: venue.thumbnail_url ?? "",
-        address_line_1: venue.address_line_1 ?? "",
-        address_line_2: venue.address_line_2 ?? "",
-        postal_code: venue.postal_code ?? "",
-        city: venue.city ?? "",
-        region: venue.region ?? "",
-        country: venue.country ?? "",
-        country_code: venue.country_code ?? "",
-        phone_number: venue.phone_number ?? "",
-        facebook_url: venue.facebook_url ?? "",
-        instagram_url: venue.instagram_url ?? "",
-        songkick_url: venue.songkick_url ?? "",
-        bandsintown_url: venue.bandsintown_url ?? "",
-    });
-
-    dialogOpen.value = true;
-}
-
-function buildPayload(): VenueInsert {
-    const clean = (value: string) => value.trim() || null;
-
-    return {
-        name: clean(form.name) || "",
-        description: clean(form.description),
-        picture_large_url: clean(form.picture_large_url),
-        thumbnail_url: clean(form.thumbnail_url),
-        address_line_1: clean(form.address_line_1),
-        address_line_2: clean(form.address_line_2),
-        postal_code: clean(form.postal_code),
-        city: clean(form.city),
-        region: clean(form.region),
-        country: clean(form.country),
-        country_code: clean(form.country_code),
-        phone_number: clean(form.phone_number),
-        facebook_url: clean(form.facebook_url),
-        instagram_url: clean(form.instagram_url),
-        songkick_url: clean(form.songkick_url),
-        bandsintown_url: clean(form.bandsintown_url),
-    };
-}
-
-async function saveVenue() {
-    if (!form.name.trim()) return;
-
-    saving.value = true;
-
-    try {
-        const payload = buildPayload();
-
-        if (editingId.value) {
-            await venueStore.updateVenue(editingId.value, payload);
-        } else {
-            await venueStore.createVenue(payload);
-        }
-
-        dialogOpen.value = false;
-
-        $q.notify({
-            type: "positive",
-            message: isEditing.value ? t("venues.updateSuccess") : t("venues.createSuccess"),
-        });
-    } catch (error) {
-        console.error(error);
-
-        $q.notify({
-            type: "negative",
-            message: t("common.errorSaving"),
-        });
-    } finally {
-        saving.value = false;
-    }
-}
-/*
-// Adresse lisible
-function formatAddress(venue: Venue) {
-    return [venue.address_line_1, venue.postal_code, venue.city, venue.country]
-        .filter(Boolean)
-        .join(", ");
-}
-*/
-</script>
-
 <template>
     <q-page padding>
         <div class="row items-center justify-between q-mb-lg">
             <div>
-                <div class="text-h4 text-weight-bold">{{ t("venues.entityName") }}</div>
+                <div class="text-h4">{{ t("venues.entityName") }}</div>
                 <div class="text-grey-7">{{ t("venues.entityDescription") }}</div>
             </div>
 
-            <q-btn color="primary" icon="add" :label="t('venues.insert')" @click="openCreate" />
+            <div>
+                <q-btn
+                    color="primary"
+                    icon="add"
+                    v-if="isEditor"
+                    :label="t('venues.insert')"
+                    @click="openCreate"
+                />
+
+                <q-btn
+                    flat
+                    round
+                    icon="refresh"
+                    :loading="venueStore.loading"
+                    @click="venueStore.fetchVenues(true)"
+                />
+            </div>
         </div>
 
         <div class="row q-mb-md">
@@ -287,6 +93,7 @@ function formatAddress(venue: Venue) {
             <template #body-cell-actions="props">
                 <q-td :props="props">
                     <q-btn
+                        v-if="isEditor"
                         flat
                         round
                         dense
@@ -501,3 +308,219 @@ function formatAddress(venue: Venue) {
         </q-dialog>
     </q-page>
 </template>
+
+<script setup lang="ts">
+import { computed, onMounted, reactive, ref } from "vue";
+import { useQuasar } from "quasar";
+import { useI18n } from "vue-i18n";
+
+import { useVenueStore, type Venue, type VenueInsert } from "@/stores/venues";
+import { useAuthStore } from "@/stores/auth";
+
+const $q = useQuasar();
+const venueStore = useVenueStore();
+const authStore = useAuthStore();
+const { t } = useI18n();
+
+// Recherche
+const filter = ref("");
+
+// Edition
+const dialogOpen = ref(false);
+const saving = ref(false);
+const editingId = ref<string | null>(null);
+
+const isEditing = computed(() => editingId.value !== null);
+
+const dialogTitle = computed(() => (isEditing.value ? t("venues.update") : t("venues.insert")));
+
+// Modèle du formulaire
+interface VenueForm {
+    name: string;
+    description: string;
+    picture_large_url: string;
+    thumbnail_url: string;
+    address_line_1: string;
+    address_line_2: string;
+    postal_code: string;
+    city: string;
+    region: string;
+    country: string;
+    country_code: string;
+    phone_number: string;
+    facebook_url: string;
+    instagram_url: string;
+    songkick_url: string;
+    bandsintown_url: string;
+}
+
+function emptyForm(): VenueForm {
+    return {
+        name: "",
+        description: "",
+        picture_large_url: "",
+        thumbnail_url: "",
+        address_line_1: "",
+        address_line_2: "",
+        postal_code: "",
+        city: "",
+        region: "",
+        country: "",
+        country_code: "",
+        phone_number: "",
+        facebook_url: "",
+        instagram_url: "",
+        songkick_url: "",
+        bandsintown_url: "",
+    };
+}
+
+const form = reactive<VenueForm>(emptyForm());
+
+const columns = [
+    {
+        name: "name",
+        label: t("common.name"),
+        field: (row: Venue) => row.name ?? "",
+        align: "left" as const,
+        sortable: true,
+    },
+    {
+        name: "city",
+        label: t("common.city"),
+        field: (row: Venue) => row.city ?? "",
+        align: "left" as const,
+        sortable: true,
+    },
+    {
+        name: "country",
+        label: t("common.country"),
+        field: (row: Venue) => row.country ?? "",
+        align: "left" as const,
+        sortable: true,
+    },
+    {
+        name: "phone",
+        label: t("common.phone"),
+        field: (row: Venue) => row.phone_number ?? "",
+        align: "left" as const,
+    },
+    {
+        name: "actions",
+        label: "",
+        field: "id",
+        align: "right" as const,
+    },
+];
+
+onMounted(async () => {
+    try {
+        await venueStore.fetchVenues();
+    } catch (error) {
+        console.error(error);
+
+        $q.notify({
+            type: "negative",
+            message: t("venues.cannotLoadList"),
+        });
+    }
+});
+
+const isEditor = computed(() => {
+    return authStore.isEditor;
+});
+
+function openCreate() {
+    editingId.value = null;
+    Object.assign(form, emptyForm());
+    dialogOpen.value = true;
+}
+
+function openEdit(venue: Venue) {
+    editingId.value = venue.id;
+
+    Object.assign(form, {
+        name: venue.name ?? "",
+        description: venue.description ?? "",
+        picture_large_url: venue.picture_large_url ?? "",
+        thumbnail_url: venue.thumbnail_url ?? "",
+        address_line_1: venue.address_line_1 ?? "",
+        address_line_2: venue.address_line_2 ?? "",
+        postal_code: venue.postal_code ?? "",
+        city: venue.city ?? "",
+        region: venue.region ?? "",
+        country: venue.country ?? "",
+        country_code: venue.country_code ?? "",
+        phone_number: venue.phone_number ?? "",
+        facebook_url: venue.facebook_url ?? "",
+        instagram_url: venue.instagram_url ?? "",
+        songkick_url: venue.songkick_url ?? "",
+        bandsintown_url: venue.bandsintown_url ?? "",
+    });
+
+    dialogOpen.value = true;
+}
+
+function buildPayload(): VenueInsert {
+    const clean = (value: string) => value.trim() || null;
+
+    return {
+        name: clean(form.name) || "",
+        description: clean(form.description),
+        picture_large_url: clean(form.picture_large_url),
+        thumbnail_url: clean(form.thumbnail_url),
+        address_line_1: clean(form.address_line_1),
+        address_line_2: clean(form.address_line_2),
+        postal_code: clean(form.postal_code),
+        city: clean(form.city),
+        region: clean(form.region),
+        country: clean(form.country),
+        country_code: clean(form.country_code),
+        phone_number: clean(form.phone_number),
+        facebook_url: clean(form.facebook_url),
+        instagram_url: clean(form.instagram_url),
+        songkick_url: clean(form.songkick_url),
+        bandsintown_url: clean(form.bandsintown_url),
+    };
+}
+
+async function saveVenue() {
+    if (!form.name.trim()) return;
+
+    saving.value = true;
+
+    try {
+        const payload = buildPayload();
+
+        if (editingId.value) {
+            await venueStore.updateVenue(editingId.value, payload);
+        } else {
+            await venueStore.createVenue(payload);
+        }
+
+        dialogOpen.value = false;
+
+        $q.notify({
+            type: "positive",
+            message: isEditing.value ? t("venues.updateSuccess") : t("venues.createSuccess"),
+        });
+    } catch (error) {
+        console.error(error);
+
+        $q.notify({
+            type: "negative",
+            message: t("common.errorSaving"),
+        });
+    } finally {
+        saving.value = false;
+    }
+}
+/*
+// Adresse lisible
+function formatAddress(venue: Venue) {
+    return [venue.address_line_1, venue.postal_code, venue.city, venue.country]
+        .filter(Boolean)
+        .join(", ");
+}
+*/
+</script>

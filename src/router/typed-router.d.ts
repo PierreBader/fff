@@ -37,7 +37,8 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       Record<never, never>,
       | '//(index)'
-      | '//entities'
+      | '//artists/(index)'
+      | '//users/(index)'
       | '//venues/(index)'
     >,
     '//(index)': RouteRecordInfo<
@@ -47,9 +48,16 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
-    '//entities': RouteRecordInfo<
-      '//entities',
-      '/entities',
+    '//artists/(index)': RouteRecordInfo<
+      '//artists/(index)',
+      '/artists',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '//users/(index)': RouteRecordInfo<
+      '//users/(index)',
+      '/users',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -99,7 +107,8 @@ declare module 'vue-router/auto-routes' {
       routes:
         | '/'
         | '//(index)'
-        | '//entities'
+        | '//artists/(index)'
+        | '//users/(index)'
         | '//venues/(index)'
       views:
         | 'default'
@@ -114,9 +123,17 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
-    'src/pages/index/entities.vue': {
+    'src/pages/index/artists/(index).vue': {
       routes:
-        | '//entities'
+        | '//artists/(index)'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/index/users/(index).vue': {
+      routes:
+        | '//users/(index)'
       views:
         | never
       pathParamNames:
