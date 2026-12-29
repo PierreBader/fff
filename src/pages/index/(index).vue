@@ -22,11 +22,14 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
-import { useRouter } from 'vue-router';
-import { useAuthStore } from '../stores/auth';
-import { useEntitiesStore } from '../stores/entities';
-import type { Entity } from '../components/types';
+import { ref, onMounted } from "vue";
+import { useRouter } from "vue-router";
+import { useAuthStore } from "@/stores/auth";
+import { useEntitiesStore } from "@/stores/entities";
+
+import type { Database } from "@/types/database.types";
+
+export type Entity = Database["public"]["Tables"]["entities"]["Row"];
 
 const router = useRouter();
 const authStore = useAuthStore();

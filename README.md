@@ -14,8 +14,8 @@ yarn
 Créer un fichier .env sous la forme
 
 ```
-VITE_SUPABASE_URL=https://abcde.supabase.co
-VITE_SUPABASE_KEY=sb_publishable_xyz
+QCLI_VITE_SUPABASE_URL=https://abcde.supabase.co
+QCLI_VITE_SUPABASE_KEY=sb_publishable_xyz
 ```
 
 URL : disponible sur l'accueil supabase

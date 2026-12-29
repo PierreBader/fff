@@ -1,12 +1,13 @@
 import { defineStore } from "pinia";
+import { ref } from "vue";
 import { Lang } from "quasar";
-import { i18n } from "src/i18n";
-
-export type Locale = "fr-FR" | "en-US" | "de-DE";
+import i18n, { type Locale } from "@/i18n";
 
 import quasarFr from "quasar/lang/fr";
 import quasarEn from "quasar/lang/en-US";
 import quasarDe from "quasar/lang/de-DE";
+
+const DEFAULT_LOCALE: Locale = "fr-FR";
 
 const quasarLangs = {
     "fr-FR": quasarFr,
@@ -14,26 +15,33 @@ const quasarLangs = {
     "de-DE": quasarDe,
 };
 
-export const useLocaleStore = defineStore("locale", {
-    state: () => ({
-        locale: "fr-FR",
-    }),
+export const useLocaleStore = defineStore("locale", () => {
+    const locale = ref<Locale>(DEFAULT_LOCALE);
 
-    actions: {
-        setLocale(locale: Locale) {
-            this.locale = locale;
+    const setLocale = (newLocale: Locale) => {
+        locale.value = newLocale;
 
-            i18n.global.locale = locale;
+        i18n.global.locale.value = newLocale;
 
-            Lang.set(quasarLangs[locale]);
+        Lang.set(quasarLangs[newLocale] as Parameters<typeof Lang.set>[0]);
 
-            localStorage.setItem("locale", locale);
-        },
+        localStorage.setItem("locale", newLocale);
+    };
 
-        initLocale() {
-            const locale = (localStorage.getItem("locale") as Locale | null) || "fr-FR";
+    const init = () => {
+        const storedLocale = localStorage.getItem("locale");
 
-            this.setLocale(locale);
-        },
-    },
+        const newLocale: Locale =
+            storedLocale && Object.hasOwn(quasarLangs, storedLocale)
+                ? (storedLocale as Locale)
+                : DEFAULT_LOCALE;
+
+        setLocale(newLocale);
+    };
+
+    return {
+        locale,
+        init,
+        setLocale,
+    };
 });

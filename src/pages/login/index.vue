@@ -10,8 +10,8 @@
 
 <script setup lang="ts">
 import { ref } from "vue";
-import AuthForm from "../components/AuthForm.vue";
-import RadarBackground from "../components/RadarBackground.vue";
+import AuthForm from "@/components/AuthForm.vue";
+import RadarBackground from "@/components/RadarBackground.vue";
 import { useRouter } from "vue-router";
 
 const router = useRouter();

@@ -7,7 +7,7 @@
                     <q-avatar>
                         <img src="https://cdn.quasar.dev/logo-v2/svg/logo-mono-white.svg" />
                     </q-avatar>
-                    FritzFroschFondue
+                    R.A.D.A.R.
                 </q-toolbar-title>
 
                 <locale-selecter />
@@ -23,7 +23,15 @@
 
         <q-drawer show-if-above v-model="leftDrawerOpen" side="left" class="bg-grey-2" elevated>
             <q-list v-if="authStore.user">
-                <q-item-label header>Actions</q-item-label>
+                <q-item clickable to="/venues">
+                    <q-item-section avatar>
+                        <q-icon name="school" />
+                    </q-item-section>
+                    <q-item-section>
+                        <q-item-label>{{ t("venues.entityName") }}</q-item-label>
+                        <q-item-label caption>{{ t("venues.entityDescription") }}</q-item-label>
+                    </q-item-section>
+                </q-item>
 
                 <q-item clickable to="/entities">
                     <q-item-section avatar>
@@ -64,11 +72,13 @@
 </template>
 
 <script setup lang="ts">
-import LocaleSelecter from "src/components/LocaleSelecter.vue";
-import { useAuthStore } from "../stores/auth";
+import LocaleSelecter from "@/components/LocaleSelecter.vue";
+import { useAuthStore } from "@/stores/auth";
 import { ref } from "vue";
+import { useI18n } from "vue-i18n";
 
 const authStore = useAuthStore();
+const { t } = useI18n();
 
 const leftDrawerOpen = ref(false);
 

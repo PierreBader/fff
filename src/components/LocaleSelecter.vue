@@ -18,7 +18,7 @@ import { storeToRefs } from "pinia";
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 
-import { useLocaleStore } from "src/stores/locale";
+import { useLocaleStore } from "@/stores/locale";
 
 const localeStore = useLocaleStore();
 
