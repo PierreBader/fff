@@ -12,11 +12,12 @@ export const messages = {
 
 export type MessageLanguages = keyof typeof messages;
 export type MessageSchema = (typeof messages)["fr-FR"];
+export type Locale = MessageLanguages;
 
-export const i18n = createI18n<{ message: MessageSchema }, MessageLanguages>({
+const i18n = createI18n({
     legacy: false,
     locale: "fr-FR",
-    fallbackLocale: "en-US",
-    globalInjection: true,
     messages,
 });
+
+export default i18n;
