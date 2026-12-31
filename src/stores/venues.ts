@@ -31,7 +31,8 @@ export const useVenueStore = defineStore("venue", () => {
     }
 
     async function createVenue(venue: VenueInsert) {
-        const { data, error } = await supabase.from("venues").insert(venue).select().single();
+        const { data, error } = await supabase.from("venues").insert(venue)
+            .select().single();
 
         if (error) throw error;
 
@@ -70,6 +71,14 @@ export const useVenueStore = defineStore("venue", () => {
         venues.value = venues.value.filter((v) => v.id !== id);
     }
 
+    async function fetchVenueById(id: string): Promise<Venue | null> {
+        if (!venues.value.length) {
+            await fetchVenues(true);
+        }
+
+        return venues.value.find((item) => item.id === id) ?? null;
+    }
+
     return {
         venues,
         loading,
@@ -78,5 +87,6 @@ export const useVenueStore = defineStore("venue", () => {
         createVenue,
         updateVenue,
         deleteVenue,
+        fetchVenueById,
     };
 });

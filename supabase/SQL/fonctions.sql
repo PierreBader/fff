@@ -72,3 +72,14 @@ REVOKE UPDATE ON public.users FROM authenticated;
 GRANT UPDATE (full_name)
 ON public.users
 TO authenticated;
+
+
+
+CREATE OR REPLACE VIEW public.public_users WITH (security_invoker = true) AS
+SELECT
+    id::uuid AS id,
+    full_name,
+    role,
+    created_at
+FROM public.users
+WHERE actif = true;

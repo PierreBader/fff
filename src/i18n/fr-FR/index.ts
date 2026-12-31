@@ -15,6 +15,29 @@ export default {
         signUp: "S'inscrire",
         signUpTitle: "Inscription",
         fullName: "Nom d'utilisateur",
+        logout: "Déconnexion",
+        missingFields: "Veuillez remplir tous les champs.",
+        invalidCredentials: "Adresse e-mail ou mot de passe incorrect.",
+        loginError: "Une erreur est survenue lors de la connexion.",
+        emailAlreadyExists: "Cette adresse e-mail est déjà utilisée.",
+        signupError: "Une erreur est survenue lors de la création du compte.",
+        invalidEmail: "Veuillez entrer une adresse e-mail valide.",
+        passwordMinLength:
+            "Le mot de passe doit contenir au moins 8 caractères.",
+        passwordMustContainLetter:
+            "Le mot de passe doit contenir au moins une lettre.",
+        passwordMustContainNumber:
+            "Le mot de passe doit contenir au moins un chiffre.",
+        fullNameMinLength: "Le nom doit contenir au moins 2 caractères.",
+        fullNameMaxLength: "Le nom ne peut pas dépasser 100 caractères.",
+        signUpIntro: "Rejoignez la communauté du R.A.D.A.R. !",
+        createAccount: "Créer mon compte",
+        signUpFormIntro: "Quelques informations suffisent pour vous inscrire.",
+        signUpEmailNotice: "Un e-mail de confirmation vous sera envoyé.",
+        or: "OU",
+        noAccount: "Vous n'avez pas encore de compte ?",
+        signUpInvitation:
+            "L'inscription à R.A.D.A.R. est ouverte à tous. Rejoignez-nous !",
     },
     entity: {
         types: {
@@ -41,10 +64,12 @@ export default {
         nameLabel: "Nom du lieu",
         nameMandatory: "Le nom est obligatoire",
         descriptionLabel: "Description",
+        notFound: "Lieu inconnu",
     },
     users: {
         entityName: "Utilisateurs",
         entityDescription: "Liste des utilisateurs",
+        adminDescription: "Gérer les utilisateurs",
         noData: "Aucun utilisateur trouvé",
         roles: {
             admin: "Administrateur",
@@ -74,6 +99,7 @@ export default {
         style: "Type / Genre",
         styleMandatory: "Le type est obligatoire",
         origin: "Origine",
+        notFound: "Artiste inconnu",
     },
     common: {
         name: "Nom",
@@ -99,5 +125,7 @@ export default {
         bandsintown: "BandsInTown",
         pictureLargeURL: "URL de l'image principale",
         thumbnailURL: "URL de la miniature",
+        administration: "Administration",
+        back: "Retour",
     },
 };

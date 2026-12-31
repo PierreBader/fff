@@ -2,8 +2,8 @@
     <q-page padding>
         <div class="row items-center justify-between q-mb-lg">
             <div>
-                <div class="text-h4">{{ t("venues.entityName") }}</div>
-                <div class="text-grey-7">{{ t("venues.entityDescription") }}</div>
+                <div class="text-h4">{{ t("artists.entityName") }}</div>
+                <div class="text-grey-7">{{ t("artists.entityDescription") }}</div>
             </div>
 
             <div>
@@ -11,7 +11,7 @@
                     color="primary"
                     icon="add"
                     v-if="isEditor"
-                    :label="t('venues.insert')"
+                    :label="t('artists.insert')"
                     @click="openCreate"
                 />
 
@@ -19,8 +19,8 @@
                     flat
                     round
                     icon="refresh"
-                    :loading="venueStore.loading"
-                    @click="venueStore.fetchVenues(true)"
+                    :loading="artistStore.loading"
+                    @click="artistStore.fetchArtists(true)"
                 />
             </div>
         </div>
@@ -31,7 +31,7 @@
                 outlined
                 dense
                 clearable
-                :placeholder="t('venues.search')"
+                :placeholder="t('artists.search')"
                 class="col-12 col-md-4"
             >
                 <template #prepend>
@@ -42,20 +42,23 @@
 
         <!-- Tableau -->
         <q-table
-            :rows="venueStore.venues"
+            :rows="artists"
             :columns="columns"
-            :loading="venueStore.loading"
+            :loading="artistStore.loading"
             :filter="filter"
             row-key="id"
             flat
             bordered
             separator="horizontal"
-            :no-data-label="t('venues.noData')"
+            :no-data-label="t('artists.noData')"
             :pagination="{ rowsPerPage: 20 }"
         >
             <template #body-cell-name="props">
                 <q-td :props="props">
-                    <div class="row items-center no-wrap q-gutter-sm">
+                    <div
+                        class="row items-center no-wrap q-gutter-sm cursor-pointer"
+                        @click="router.push(`/artists/${props.row.id}`)"
+                    >
                         <q-avatar rounded size="48px">
                             <q-img
                                 v-if="props.row.thumbnail_url || props.row.picture_large_url"
@@ -93,12 +96,12 @@
             <template #body-cell-actions="props">
                 <q-td :props="props">
                     <q-btn
-                        v-if="isEditor"
                         flat
                         round
                         dense
                         icon="edit"
                         color="primary"
+                        v-if="isAdmin"
                         @click="openEdit(props.row)"
                     >
                         <q-tooltip>{{ t("common.modify") }}</q-tooltip>
@@ -109,7 +112,7 @@
 
         <q-dialog v-model="dialogOpen" persistent>
             <q-card style="width: 850px; max-width: 95vw">
-                <q-form @submit.prevent="saveVenue">
+                <q-form @submit.prevent="saveArtist">
                     <q-card-section class="row items-center">
                         <div class="text-h6">{{ dialogTitle }}</div>
                         <q-space />
@@ -125,12 +128,23 @@
 
                         <q-input
                             v-model="form.name"
-                            :label="t('venues.nameLabel')"
+                            :label="t('artists.nameLabel')"
                             required
                             outlined
                             dense
                             maxlength="255"
-                            :rules="[(val) => !!val?.trim() || t('venues.nameMandatory')]"
+                            :rules="[(val) => !!val?.trim() || t('artists.nameMandatory')]"
+                            lazy-rules
+                        />
+
+                        <q-input
+                            v-model="form.style"
+                            :label="t('artists.style')"
+                            required
+                            outlined
+                            dense
+                            maxlength="255"
+                            :rules="[(val) => !!val?.trim() || t('artists.styleMandatory')]"
                             lazy-rules
                         />
 
@@ -172,61 +186,16 @@
 
                         <q-separator />
 
-                        <div class="text-subtitle1 text-weight-bold">{{ t("common.address") }}</div>
+                        <div class="text-subtitle1 text-weight-bold">{{ t("artists.origin") }}</div>
+
+                        <q-input v-model="form.city" :label="t('common.city')" outlined dense />
 
                         <q-input
-                            v-model="form.address_line_1"
-                            :label="t('common.addressLine1')"
+                            v-model="form.country"
+                            :label="t('common.country')"
                             outlined
                             dense
                         />
-
-                        <q-input
-                            v-model="form.address_line_2"
-                            :label="t('common.addressLine2')"
-                            outlined
-                            dense
-                        />
-
-                        <div class="row q-col-gutter-md">
-                            <div class="col-12 col-sm-4">
-                                <q-input
-                                    v-model="form.postal_code"
-                                    :label="t('common.postalCode')"
-                                    outlined
-                                    dense
-                                />
-                            </div>
-
-                            <div class="col-12 col-sm-8">
-                                <q-input
-                                    v-model="form.city"
-                                    :label="t('common.city')"
-                                    outlined
-                                    dense
-                                />
-                            </div>
-                        </div>
-
-                        <div class="row q-col-gutter-md">
-                            <div class="col-12 col-sm-6">
-                                <q-input
-                                    v-model="form.region"
-                                    :label="t('common.region')"
-                                    outlined
-                                    dense
-                                />
-                            </div>
-
-                            <div class="col-12 col-sm-6">
-                                <q-input
-                                    v-model="form.country"
-                                    :label="t('common.country')"
-                                    outlined
-                                    dense
-                                />
-                            </div>
-                        </div>
 
                         <q-input
                             v-model="form.country_code"
@@ -314,11 +283,14 @@ import { computed, onMounted, reactive, ref } from "vue";
 import { useQuasar } from "quasar";
 import { useI18n } from "vue-i18n";
 
-import { useVenueStore, type Venue, type VenueInsert } from "@/stores/venues";
+import { useArtistStore, type Artist, type ArtistInsert } from "@/stores/artists";
 import { useAuthStore } from "@/stores/auth";
+import { useRouter } from "vue-router";
+
+const router = useRouter();
 
 const $q = useQuasar();
-const venueStore = useVenueStore();
+const artistStore = useArtistStore();
 const authStore = useAuthStore();
 const { t } = useI18n();
 
@@ -334,17 +306,13 @@ const isEditing = computed(() => editingId.value !== null);
 
 const dialogTitle = computed(() => (isEditing.value ? t("venues.update") : t("venues.insert")));
 
-// Modèle du formulaire
-interface VenueForm {
+interface ArtistForm {
     name: string;
+    style: string;
     description: string;
     picture_large_url: string;
     thumbnail_url: string;
-    address_line_1: string;
-    address_line_2: string;
-    postal_code: string;
     city: string;
-    region: string;
     country: string;
     country_code: string;
     phone_number: string;
@@ -352,19 +320,17 @@ interface VenueForm {
     instagram_url: string;
     songkick_url: string;
     bandsintown_url: string;
+    actif: boolean;
 }
 
-function emptyForm(): VenueForm {
+function emptyForm(): ArtistForm {
     return {
         name: "",
+        style: "",
         description: "",
         picture_large_url: "",
         thumbnail_url: "",
-        address_line_1: "",
-        address_line_2: "",
-        postal_code: "",
         city: "",
-        region: "",
         country: "",
         country_code: "",
         phone_number: "",
@@ -372,37 +338,45 @@ function emptyForm(): VenueForm {
         instagram_url: "",
         songkick_url: "",
         bandsintown_url: "",
+        actif: true,
     };
 }
 
-const form = reactive<VenueForm>(emptyForm());
+const form = reactive<ArtistForm>(emptyForm());
 
 const columns = [
     {
         name: "name",
         label: t("common.name"),
-        field: (row: Venue) => row.name ?? "",
+        field: (row: Artist) => row.name ?? "",
+        align: "left" as const,
+        sortable: true,
+    },
+    {
+        name: "style",
+        label: t("artists.style"),
+        field: (row: Artist) => row.style ?? "",
         align: "left" as const,
         sortable: true,
     },
     {
         name: "city",
         label: t("common.city"),
-        field: (row: Venue) => row.city ?? "",
+        field: (row: Artist) => row.city ?? "",
         align: "left" as const,
         sortable: true,
     },
     {
         name: "country",
         label: t("common.country"),
-        field: (row: Venue) => row.country ?? "",
+        field: (row: Artist) => row.country ?? "",
         align: "left" as const,
         sortable: true,
     },
     {
         name: "phone",
         label: t("common.phone"),
-        field: (row: Venue) => row.phone_number ?? "",
+        field: (row: Artist) => row.phone_number ?? "",
         align: "left" as const,
     },
     {
@@ -415,19 +389,32 @@ const columns = [
 
 onMounted(async () => {
     try {
-        await venueStore.fetchVenues();
+        await artistStore.fetchArtists();
     } catch (error) {
         console.error(error);
 
         $q.notify({
             type: "negative",
-            message: t("venues.cannotLoadList"),
+            message: t("artists.cannotLoadList"),
         });
     }
 });
 
+const isAdmin = computed(() => {
+    return authStore.isAdmin;
+});
+
 const isEditor = computed(() => {
     return authStore.isEditor;
+});
+
+const artists = computed(() => {
+    let list = artistStore.artists;
+
+    if (!isAdmin.value) {
+        list = list.filter((u) => u.actif);
+    }
+    return list;
 });
 
 function openCreate() {
@@ -436,44 +423,39 @@ function openCreate() {
     dialogOpen.value = true;
 }
 
-function openEdit(venue: Venue) {
-    editingId.value = venue.id;
+function openEdit(artist: Artist) {
+    editingId.value = artist.id;
 
     Object.assign(form, {
-        name: venue.name ?? "",
-        description: venue.description ?? "",
-        picture_large_url: venue.picture_large_url ?? "",
-        thumbnail_url: venue.thumbnail_url ?? "",
-        address_line_1: venue.address_line_1 ?? "",
-        address_line_2: venue.address_line_2 ?? "",
-        postal_code: venue.postal_code ?? "",
-        city: venue.city ?? "",
-        region: venue.region ?? "",
-        country: venue.country ?? "",
-        country_code: venue.country_code ?? "",
-        phone_number: venue.phone_number ?? "",
-        facebook_url: venue.facebook_url ?? "",
-        instagram_url: venue.instagram_url ?? "",
-        songkick_url: venue.songkick_url ?? "",
-        bandsintown_url: venue.bandsintown_url ?? "",
+        name: artist.name ?? "",
+        style: artist.style ?? "",
+        description: artist.description ?? "",
+        picture_large_url: artist.picture_large_url ?? "",
+        thumbnail_url: artist.thumbnail_url ?? "",
+        city: artist.city ?? "",
+        country: artist.country ?? "",
+        country_code: artist.country_code ?? "",
+        phone_number: artist.phone_number ?? "",
+        facebook_url: artist.facebook_url ?? "",
+        instagram_url: artist.instagram_url ?? "",
+        songkick_url: artist.songkick_url ?? "",
+        bandsintown_url: artist.bandsintown_url ?? "",
+        actif: artist.actif,
     });
 
     dialogOpen.value = true;
 }
 
-function buildPayload(): VenueInsert {
+function buildPayload(): ArtistInsert {
     const clean = (value: string) => value.trim() || null;
 
     return {
         name: clean(form.name) || "",
+        style: clean(form.style),
         description: clean(form.description),
         picture_large_url: clean(form.picture_large_url),
         thumbnail_url: clean(form.thumbnail_url),
-        address_line_1: clean(form.address_line_1),
-        address_line_2: clean(form.address_line_2),
-        postal_code: clean(form.postal_code),
         city: clean(form.city),
-        region: clean(form.region),
         country: clean(form.country),
         country_code: clean(form.country_code),
         phone_number: clean(form.phone_number),
@@ -481,10 +463,11 @@ function buildPayload(): VenueInsert {
         instagram_url: clean(form.instagram_url),
         songkick_url: clean(form.songkick_url),
         bandsintown_url: clean(form.bandsintown_url),
+        actif: form.actif,
     };
 }
 
-async function saveVenue() {
+async function saveArtist() {
     if (!form.name.trim()) return;
 
     saving.value = true;
@@ -493,16 +476,16 @@ async function saveVenue() {
         const payload = buildPayload();
 
         if (editingId.value) {
-            await venueStore.updateVenue(editingId.value, payload);
+            await artistStore.updateArtist(editingId.value, payload);
         } else {
-            await venueStore.createVenue(payload);
+            await artistStore.createArtist(payload);
         }
 
         dialogOpen.value = false;
 
         $q.notify({
             type: "positive",
-            message: isEditing.value ? t("venues.updateSuccess") : t("venues.createSuccess"),
+            message: isEditing.value ? t("artists.updateSuccess") : t("artists.createSuccess"),
         });
     } catch (error) {
         console.error(error);

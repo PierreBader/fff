@@ -1,5 +1,5 @@
 import { defineRouter } from "#q-app";
-import { routes, handleHotUpdate } from "vue-router/auto-routes";
+import { handleHotUpdate, routes } from "vue-router/auto-routes";
 import {
     createMemoryHistory,
     createRouter,
@@ -22,8 +22,8 @@ export default defineRouter((/* { store, ssrContext } */) => {
     const createHistory = import.meta.env.QUASAR_SERVER
         ? createMemoryHistory
         : import.meta.env.QUASAR_VUE_ROUTER_MODE === "history"
-          ? createWebHistory
-          : createWebHashHistory;
+        ? createWebHistory
+        : createWebHashHistory;
 
     const Router = createRouter({
         scrollBehavior: () => ({ left: 0, top: 0 }),
@@ -51,11 +51,12 @@ export default defineRouter((/* { store, ssrContext } */) => {
             return "/login";
         }
 
-        /*
-        if (to.meta.requiresManager && authUser?.app_metadata?.role !== "manager") {
+        if (
+            to.fullPath.startsWith("/admin") &&
+            authUser?.app_metadata?.role !== "admin"
+        ) {
             return "/";
         }
-        */
 
         return true;
     });
