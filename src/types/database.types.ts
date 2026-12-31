@@ -200,7 +200,28 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      public_users: {
+        Row: {
+          created_at: string | null
+          full_name: string | null
+          id: string | null
+          role: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string | null
+          full_name?: string | null
+          id?: string | null
+          role?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          full_name?: string | null
+          id?: string | null
+          role?: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       [_ in never]: never

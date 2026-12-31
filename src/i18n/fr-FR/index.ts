@@ -45,6 +45,7 @@ export default {
     users: {
         entityName: "Utilisateurs",
         entityDescription: "Liste des utilisateurs",
+        adminDescription: "Gérer les utilisateurs",
         noData: "Aucun utilisateur trouvé",
         roles: {
             admin: "Administrateur",
@@ -99,5 +100,6 @@ export default {
         bandsintown: "BandsInTown",
         pictureLargeURL: "URL de l'image principale",
         thumbnailURL: "URL de la miniature",
+        administration: "Administration"
     },
 };

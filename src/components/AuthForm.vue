@@ -82,7 +82,6 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted } from "vue";
 import { ref } from "vue";
 import { useRouter } from "vue-router";
 import { useAuthStore } from "@/stores/auth";
@@ -107,10 +106,6 @@ const signupPassword = ref("");
 const fullName = ref("");
 const showSignUp = ref(false);
 const loading = ref(false);
-
-onMounted(() => {
-    console.log("onMounted authForm", useI18n().locale);
-});
 
 async function handleSubmit() {
     loading.value = true;
