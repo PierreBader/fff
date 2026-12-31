@@ -47,6 +47,7 @@ export default {
     users: {
         entityName: "Benutzer",
         entityDescription: "Benutzerliste",
+        adminDescription: "Benutzer verwalten",
         noData: "Keine Benutzer gefunden",
         roles: {
             admin: "Administrator",
@@ -56,9 +57,9 @@ export default {
         fullName: "Name",
         email: "E-Mail-Adresse",
         role: "Rolle",
-        active: "Benutzer aktiv",
-        createdAt: "Registrierung",
-        cannotLoadList: "Die Benutzerliste konnte nicht geladen werden",
+        active: "Aktiver Benutzer",
+        createdAt: "Registrierungsdatum",
+        cannotLoadList: "Die Benutzer konnten nicht geladen werden",
         updateSuccess: "Benutzer wurde aktualisiert.",
         updateError: "Fehler beim Aktualisieren des Benutzers",
     },
@@ -99,5 +100,8 @@ export default {
         instagram: "Instagram",
         songkick: "Songkick",
         bandsintown: "Bandsintown",
+        pictureLargeURL: "URL des Hauptbildes",
+        thumbnailURL: "URL des Vorschaubildes",
+        administration: "Verwaltung",
     },
 };

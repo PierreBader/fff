@@ -45,11 +45,24 @@
 
                 <q-item clickable to="/users">
                     <q-item-section avatar>
-                        <q-icon name="manage_accounts" />
+                        <q-icon name="people" />
                     </q-item-section>
                     <q-item-section>
                         <q-item-label>{{ t("users.entityName") }}</q-item-label>
                         <q-item-label caption>{{ t("users.entityDescription") }}</q-item-label>
+                    </q-item-section>
+                </q-item>
+
+                <q-separator v-if="isAdmin" />
+
+                <q-item-label v-if="isAdmin" header>{{ t("common.administration") }}</q-item-label>
+                <q-item v-if="isAdmin" clickable to="/admin/users">
+                    <q-item-section avatar>
+                        <q-icon name="manage_accounts" />
+                    </q-item-section>
+                    <q-item-section>
+                        <q-item-label>{{ t("users.entityName") }}</q-item-label>
+                        <q-item-label caption>{{ t("users.adminDescription") }}</q-item-label>
                     </q-item-section>
                 </q-item>
             </q-list>
@@ -64,7 +77,7 @@
 <script setup lang="ts">
 import LocaleSelecter from "@/components/LocaleSelecter.vue";
 import { useAuthStore } from "@/stores/auth";
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 
 const authStore = useAuthStore();
@@ -75,4 +88,8 @@ const leftDrawerOpen = ref(false);
 const toggleLeftDrawer = () => {
     leftDrawerOpen.value = !leftDrawerOpen.value;
 };
+
+const isAdmin = computed(() => {
+    return authStore.isAdmin;
+});
 </script>

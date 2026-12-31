@@ -6,12 +6,17 @@ import type { Database } from "@/types/database.types";
 
 export type User = Database["public"]["Tables"]["users"]["Row"];
 
+export type PublicUser = Database["public"]["Views"]["public_users"]["Row"];
+
 export type UserRole = "admin" | "editor" | "reader";
 
 export const useUserStore = defineStore("user", () => {
     const users = ref<User[]>([]);
     const loading = ref(false);
     const loaded = ref(false);
+    const publicUsers = ref<PublicUser[]>([]);
+    const publicLoading = ref(false);
+    const publicLoaded = ref(false);
 
     async function fetchUsers(force = false) {
         if (loaded.value && !force) return;
@@ -27,6 +32,25 @@ export const useUserStore = defineStore("user", () => {
             loaded.value = true;
         } finally {
             loading.value = false;
+        }
+    }
+
+    async function fetchPublicUsers(force = false) {
+        if (publicLoaded.value && !force) return;
+
+        publicLoading.value = true;
+
+        try {
+            const { data, error } = await supabase
+                .from("public_users")
+                .select("*");
+
+            if (error) throw error;
+
+            publicUsers.value = data ?? [];
+            publicLoaded.value = true;
+        } finally {
+            publicLoading.value = false;
         }
     }
 
@@ -67,5 +91,9 @@ export const useUserStore = defineStore("user", () => {
         loaded,
         fetchUsers,
         updateUser,
+        publicUsers,
+        publicLoading,
+        publicLoaded,
+        fetchPublicUsers,
     };
 });
