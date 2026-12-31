@@ -71,6 +71,14 @@ export const useArtistStore = defineStore("artists", () => {
         artists.value = artists.value.filter((v) => v.id !== id);
     }
 
+    async function fetchArtistById(id: string): Promise<Artist | null> {
+        if (!artists.value.length) {
+            await fetchArtists(true);
+        }
+
+        return artists.value.find((item) => item.id === id) ?? null;
+    }
+
     return {
         artists,
         loading,
@@ -79,5 +87,6 @@ export const useArtistStore = defineStore("artists", () => {
         createArtist,
         updateArtist,
         deleteArtist,
+        fetchArtistById,
     };
 });

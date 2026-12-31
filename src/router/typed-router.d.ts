@@ -52,6 +52,13 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '//artists/[id]': RouteRecordInfo<
+      '//artists/[id]',
+      '/artists/:id',
+      { id: ParamValue<true> },
+      { id: ParamValue<false> },
+      | never
+    >,
     '//users/(index)': RouteRecordInfo<
       '//users/(index)',
       '/users',
@@ -64,6 +71,13 @@ declare module 'vue-router/auto-routes' {
       '/venues',
       Record<never, never>,
       Record<never, never>,
+      | never
+    >,
+    '//venues/[id]': RouteRecordInfo<
+      '//venues/[id]',
+      '/venues/:id',
+      { id: ParamValue<true> },
+      { id: ParamValue<false> },
       | never
     >,
     '/[...path]': RouteRecordInfo<
@@ -98,8 +112,10 @@ declare module 'vue-router/auto-routes' {
         | '//'
         | '//admin/users/'
         | '//artists/'
+        | '//artists/[id]'
         | '//users/(index)'
         | '//venues/'
+        | '//venues/[id]'
       views:
         | 'default'
       pathParamNames:
@@ -129,6 +145,14 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
+    'src/pages/index/artists/[id].vue': {
+      routes:
+        | '//artists/[id]'
+      views:
+        | never
+      pathParamNames:
+        | 'id'
+    }
     'src/pages/index/users/(index).vue': {
       routes:
         | '//users/(index)'
@@ -144,6 +168,14 @@ declare module 'vue-router/auto-routes' {
         | never
       pathParamNames:
         | never
+    }
+    'src/pages/index/venues/[id].vue': {
+      routes:
+        | '//venues/[id]'
+      views:
+        | never
+      pathParamNames:
+        | 'id'
     }
     'src/pages/[...path].vue': {
       routes:

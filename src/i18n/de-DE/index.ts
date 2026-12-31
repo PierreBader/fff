@@ -67,6 +67,7 @@ export default {
         descriptionLabel: "Beschreibung",
         pictureLargeURL: "URL des Hauptbildes",
         thumbnailURL: "URL des Vorschaubildes",
+        notFound: "Veranstaltungsort nicht gefunden",
     },
     users: {
         entityName: "Benutzer",
@@ -101,6 +102,7 @@ export default {
         style: "Typ / Genre",
         styleMandatory: "Der Typ ist erforderlich",
         origin: "Herkunft",
+        notFound: "Künstler nicht gefunden",
     },
     common: {
         name: "Name",
