@@ -37,6 +37,6 @@ async function login() {
 <style lang="css" scoped>
 .animating {
     opacity: 0;
-    transition: all 0.5s;
+    transition: opacity 0.5s;
 }
 </style>

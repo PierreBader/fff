@@ -23,49 +23,67 @@ export const useAuthStore = defineStore("auth", () => {
     const signIn = async (
         email: string,
         password: string,
-    ): Promise<boolean> => {
+    ) => {
         loading.value = true;
 
-        const { error } = await supabase.auth.signInWithPassword({
-            email,
-            password,
-        });
+        try {
+            const { data, error } = await supabase.auth.signInWithPassword({
+                email,
+                password,
+            });
 
-        loading.value = false;
+            if (error) {
+                return {
+                    success: false,
+                    error: error.message,
+                    code: error.code,
+                };
+            }
 
-        if (error) {
-            console.error(error.message);
-            return false;
+            return {
+                success: true,
+                error: null,
+                data,
+            };
+        } finally {
+            loading.value = false;
         }
-
-        return true;
     };
 
     const signUp = async (
         email: string,
         password: string,
         fullName: string,
-    ): Promise<boolean> => {
+    ) => {
         loading.value = true;
 
-        const { error } = await supabase.auth.signUp({
-            email,
-            password,
-            options: {
-                data: {
-                    full_name: fullName, // 👈 récupéré dans le trigger
+        try {
+            const { data, error } = await supabase.auth.signUp({
+                email,
+                password,
+                options: {
+                    data: {
+                        full_name: fullName,
+                    },
                 },
-            },
-        });
+            });
 
-        loading.value = false;
+            if (error) {
+                return {
+                    success: false,
+                    error: error.message,
+                    code: error.code,
+                };
+            }
 
-        if (error) {
-            console.error(error.message);
-            return false;
+            return {
+                success: true,
+                error: null,
+                data,
+            };
+        } finally {
+            loading.value = false;
         }
-
-        return true;
     };
 
     const signOut = async () => {

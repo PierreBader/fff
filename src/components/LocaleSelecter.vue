@@ -1,14 +1,12 @@
 <template>
     <q-select
+        class="dark-background"
         v-model="locale"
         :options="localeOptions"
         :label="t('lang.label')"
-        dense
         borderless
         emit-value
         map-options
-        options-dense
-        style="min-width: 150px"
         @update:model-value="localeStore.setLocale"
     />
 </template>
@@ -32,3 +30,14 @@ const localeOptions = computed(() => [
     { value: "en-US", label: t("lang.en-US") },
 ]);
 </script>
+<style>
+.q-select {
+    min-width: 150px;
+}
+
+.dark-background .q-field__label,
+.dark-background .q-select__dropdown-icon,
+.dark-background .q-select__selected-value {
+    color: white;
+}
+</style>

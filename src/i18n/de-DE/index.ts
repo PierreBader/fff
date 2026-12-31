@@ -7,7 +7,7 @@ export default {
     },
     auth: {
         confirmYourMail:
-            "Bitte bestätigen Sie Ihr Konto, indem Sie auf den Link klicken, den Sie per E-Mail erhalten haben.",
+            "Bitte bestätigen Sie Ihr Konto, indem Sie auf den Link klicken, den wir Ihnen per E-Mail gesendet haben.",
         loginTitle: "Anmelden",
         email: "E-Mail-Adresse",
         password: "Passwort",
@@ -15,6 +15,30 @@ export default {
         signUp: "Registrieren",
         signUpTitle: "Registrierung",
         fullName: "Benutzername",
+        logout: "Abmelden",
+        missingFields: "Bitte füllen Sie alle Felder aus.",
+        invalidCredentials: "Falsche E-Mail-Adresse oder falsches Passwort.",
+        loginError: "Beim Anmelden ist ein Fehler aufgetreten.",
+        emailAlreadyExists: "Diese E-Mail-Adresse wird bereits verwendet.",
+        signupError: "Beim Erstellen des Kontos ist ein Fehler aufgetreten.",
+        invalidEmail: "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+        passwordMinLength: "Das Passwort muss mindestens 8 Zeichen enthalten.",
+        passwordMustContainLetter:
+            "Das Passwort muss mindestens einen Buchstaben enthalten.",
+        passwordMustContainNumber:
+            "Das Passwort muss mindestens eine Zahl enthalten.",
+        fullNameMinLength: "Der Name muss mindestens 2 Zeichen enthalten.",
+        fullNameMaxLength: "Der Name darf höchstens 100 Zeichen enthalten.",
+        signUpIntro: "Schließt euch der Gemeinschaft des R.A.D.A.R. an!",
+        createAccount: "Mein Konto erstellen",
+        signUpFormIntro:
+            "Für die Registrierung benötigen wir nur wenige Angaben.",
+        signUpEmailNotice:
+            "Sie erhalten eine E-Mail zur Bestätigung Ihrer Adresse.",
+        or: "ODER",
+        noAccount: "Sie haben noch kein Konto?",
+        signUpInvitation:
+            "Die Registrierung bei R.A.D.A.R. steht allen offen. Machen Sie mit!",
     },
     entity: {
         types: {

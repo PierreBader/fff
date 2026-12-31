@@ -12,12 +12,7 @@
 
                 <locale-selecter />
 
-                <div v-if="authStore.user">
-                    <q-btn flat label="Déconnexion" @click="authStore.signOut()" to="/login" />
-                </div>
-                <div v-else>
-                    <q-btn flat label="Connexion" to="/login" />
-                </div>
+                <q-btn flat :label="t('auth.logout')" @click="authStore.signOut()" to="/login" />
             </q-toolbar>
         </q-header>
 
