@@ -1,136 +1,193 @@
 <template>
-    <q-card class="q-pa-md fixed-center shadow-5" style="width: 400px; margin: 0 auto">
-        <locale-selecter />
-        <q-card-section>
-            <h4 class="text-center">{{ t("auth.loginTitle") }}</h4>
+    <q-card class="login-card fixed-center">
+        <q-card-section class="hero">
+            <div class="row items-start justify-between">
+                <div>
+                    <q-icon name="public" size="38px" class="q-mb-md" />
+                    <div class="text-h4 text-weight-bold">
+                        {{ t("auth.loginTitle") }}
+                    </div>
+                </div>
+                <locale-selecter />
+            </div>
         </q-card-section>
-        <q-card-section>
+
+        <q-card-section class="q-pa-lg">
             <q-form @submit.prevent="handleSubmit">
                 <q-input
                     v-model="loginEmail"
                     :label="t('auth.email')"
                     type="email"
-                    required
+                    outlined
+                    rounded
+                    autocomplete="email"
+                    :rules="[
+                        (val) => !!val || t('auth.missingFields'),
+                        (val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val) || t('auth.invalidEmail'),
+                    ]"
+                    lazy-rules
                     class="q-mb-md"
-                />
+                >
+                    <template #prepend>
+                        <q-icon name="mail_outline" />
+                    </template>
+                </q-input>
+
                 <q-input
                     v-model="loginPassword"
                     :label="t('auth.password')"
                     type="password"
-                    required
-                    class="q-mb-md"
+                    outlined
+                    rounded
+                    autocomplete="current-password"
+                    :rules="[(val) => !!val || t('auth.missingFields')]"
+                    lazy-rules
+                    class="q-mb-lg"
+                >
+                    <template #prepend>
+                        <q-icon name="lock_outline" />
+                    </template>
+                </q-input>
+
+                <q-btn
+                    :label="t('auth.loginSubmit')"
+                    type="submit"
+                    color="primary"
+                    unelevated
+                    rounded
+                    size="lg"
+                    class="full-width"
+                    :loading="loading"
+                    icon-right="login"
                 />
-                <div class="row q-mb-md">
-                    <q-btn
-                        :label="t('auth.loginSubmit')"
-                        type="submit"
-                        color="primary"
-                        class="full-width"
-                        :loading="loading"
-                    />
-                </div>
-                <div class="row">
-                    <q-btn
-                        :label="t('auth.signUp')"
-                        @click="showSignUp = true"
-                        color="secondary"
-                        class="full-width"
-                    />
-                </div>
             </q-form>
+
+            <div class="row items-center q-my-lg">
+                <q-separator class="col" />
+                <span class="q-px-md text-caption text-grey-6">
+                    {{ t("auth.or") }}
+                </span>
+                <q-separator class="col" />
+            </div>
+
+            <div class="text-center q-mb-md">
+                <div class="text-subtitle2 text-weight-medium">
+                    {{ t("auth.noAccount") }}
+                </div>
+                <div class="text-body2 text-grey-7 q-mt-xs">
+                    {{ t("auth.signUpInvitation") }}
+                </div>
+            </div>
+
+            <q-btn
+                :label="t('auth.signUp')"
+                @click="showSignUp = true"
+                color="secondary"
+                outline
+                rounded
+                size="lg"
+                class="full-width"
+                icon="person_add"
+            />
         </q-card-section>
     </q-card>
 
-    <q-dialog v-model="showSignUp">
-        <q-card>
-            <q-card-section>
-                <h4>{{ t("auth.signUpTitle") }}</h4>
-            </q-card-section>
-            <q-card-section>
-                <q-form @submit.prevent="handleSignUp">
-                    <q-input
-                        v-model="fullName"
-                        :label="t('auth.fullName')"
-                        required
-                        class="q-mb-md"
-                    />
-                    <q-input
-                        v-model="signupEmail"
-                        :label="t('auth.email')"
-                        type="email"
-                        required
-                        class="q-mb-md"
-                    />
-                    <q-input
-                        v-model="signupPassword"
-                        :label="t('auth.password')"
-                        type="password"
-                        required
-                        class="q-mb-md"
-                    />
-                    <q-btn
-                        :label="t('auth.signUp')"
-                        type="submit"
-                        color="primary"
-                        class="full-width"
-                        :loading="loading"
-                    />
-                </q-form>
-            </q-card-section>
-        </q-card>
-    </q-dialog>
+    <sign-up-dialog v-model="showSignUp" />
 </template>
 
 <script setup lang="ts">
 import { ref } from "vue";
-import { useRouter } from "vue-router";
 import { useAuthStore } from "@/stores/auth";
+import { useQuasar } from "quasar";
 
 import LocaleSelecter from "@/components/LocaleSelecter.vue";
+import SignUpDialog from "@/components/SignUpDialog.vue";
 
 import { useI18n } from "vue-i18n";
 
 const emit = defineEmits(["login"]);
 
 const { t } = useI18n({ useScope: "global" });
+const $q = useQuasar();
 
-const router = useRouter();
 const authStore = useAuthStore();
 
 const loginEmail = ref("");
 const loginPassword = ref("");
 
-const signupEmail = ref("");
-const signupPassword = ref("");
-
-const fullName = ref("");
 const showSignUp = ref(false);
 const loading = ref(false);
 
-async function handleSubmit() {
-    loading.value = true;
-    const success = await authStore.signIn(loginEmail.value, loginPassword.value);
-    if (success) {
-        emit("login");
-    }
-    loading.value = false;
+function notifyError(message: string) {
+    $q.notify({
+        type: "negative",
+        message,
+        position: "top",
+        timeout: 4000,
+    });
 }
 
-async function handleSignUp() {
-    loading.value = true;
-    const success = await authStore.signUp(signupEmail.value, signupPassword.value, fullName.value);
-
-    if (success) {
-        alert(t("auth.confirmYourMail"));
-        showSignUp.value = false;
-        await router.push("/");
+async function handleSubmit() {
+    if (!loginEmail.value || !loginPassword.value) {
+        notifyError(t("auth.missingFields"));
+        return;
     }
-    loading.value = false;
+
+    loading.value = true;
+
+    try {
+        const result = await authStore.signIn(loginEmail.value, loginPassword.value);
+
+        if (!result.success) {
+            if (result.code === "invalid_credentials") {
+                notifyError(t("auth.invalidCredentials"));
+            } else {
+                notifyError(t("auth.loginError"));
+            }
+
+            return;
+        }
+
+        emit("login");
+    } catch (error) {
+        console.error(error);
+        notifyError(t("auth.loginError"));
+    } finally {
+        loading.value = false;
+    }
 }
 </script>
 
 <style scoped>
+.login-card {
+    width: 460px;
+}
+</style>
+
+<style>
+.q-dialog__inner > .q-card,
 .q-card {
     border-radius: 2em;
+    max-width: calc(100vw - 32px);
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.12);
+}
+
+.hero {
+    padding: 32px;
+    color: white;
+    background: linear-gradient(135deg, #1976d2 0%, #3949ab 100%);
+}
+
+@media (max-width: 600px) {
+    .q-card {
+        width: 100%;
+        max-width: calc(100vw - 24px);
+    }
+
+    .hero {
+        padding: 24px;
+    }
 }
 </style>
