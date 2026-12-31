@@ -113,14 +113,6 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
-    'src/pages/index/admin/users/_parent.vue': {
-      routes:
-        | '//admin/users/'
-      views:
-        | 'default'
-      pathParamNames:
-        | never
-    }
     'src/pages/index/admin/users/index.vue': {
       routes:
         | '//admin/users/'
