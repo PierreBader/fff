@@ -15,6 +15,7 @@ export default {
         signUp: "Registrieren",
         signUpTitle: "Registrierung",
         fullName: "Benutzername",
+        logout: "Abmelden",
     },
     entity: {
         types: {

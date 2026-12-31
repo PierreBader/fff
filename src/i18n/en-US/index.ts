@@ -15,6 +15,7 @@ export default {
         signUp: "Sign up",
         signUpTitle: "Sign up",
         fullName: "Username",
+        logout: "Sign out",
     },
     entity: {
         types: {

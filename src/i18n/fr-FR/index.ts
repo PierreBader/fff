@@ -15,6 +15,7 @@ export default {
         signUp: "S'inscrire",
         signUpTitle: "Inscription",
         fullName: "Nom d'utilisateur",
+        logout: "Déconnexion",
     },
     entity: {
         types: {
@@ -100,6 +101,6 @@ export default {
         bandsintown: "BandsInTown",
         pictureLargeURL: "URL de l'image principale",
         thumbnailURL: "URL de la miniature",
-        administration: "Administration"
+        administration: "Administration",
     },
 };
