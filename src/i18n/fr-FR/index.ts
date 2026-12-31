@@ -30,8 +30,7 @@ export default {
             "Le mot de passe doit contenir au moins un chiffre.",
         fullNameMinLength: "Le nom doit contenir au moins 2 caractères.",
         fullNameMaxLength: "Le nom ne peut pas dépasser 100 caractères.",
-        signUpIntro:
-            "Rejoignez la communauté du R.A.D.A.R. !",
+        signUpIntro: "Rejoignez la communauté du R.A.D.A.R. !",
         createAccount: "Créer mon compte",
         signUpFormIntro: "Quelques informations suffisent pour vous inscrire.",
         signUpEmailNotice: "Un e-mail de confirmation vous sera envoyé.",
@@ -65,6 +64,7 @@ export default {
         nameLabel: "Nom du lieu",
         nameMandatory: "Le nom est obligatoire",
         descriptionLabel: "Description",
+        notFound: "Lieu inconnu",
     },
     users: {
         entityName: "Utilisateurs",
@@ -99,6 +99,7 @@ export default {
         style: "Type / Genre",
         styleMandatory: "Le type est obligatoire",
         origin: "Origine",
+        notFound: "Artiste inconnu",
     },
     common: {
         name: "Nom",
@@ -125,5 +126,6 @@ export default {
         pictureLargeURL: "URL de l'image principale",
         thumbnailURL: "URL de la miniature",
         administration: "Administration",
+        back: "Retour",
     },
 };

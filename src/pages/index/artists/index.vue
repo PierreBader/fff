@@ -55,7 +55,10 @@
         >
             <template #body-cell-name="props">
                 <q-td :props="props">
-                    <div class="row items-center no-wrap q-gutter-sm">
+                    <div
+                        class="row items-center no-wrap q-gutter-sm cursor-pointer"
+                        @click="router.push(`/artists/${props.row.id}`)"
+                    >
                         <q-avatar rounded size="48px">
                             <q-img
                                 v-if="props.row.thumbnail_url || props.row.picture_large_url"
@@ -135,7 +138,7 @@
                         />
 
                         <q-input
-                            v-model="form.name"
+                            v-model="form.style"
                             :label="t('artists.style')"
                             required
                             outlined
@@ -183,7 +186,7 @@
 
                         <q-separator />
 
-                        <div class="text-subtitle1 text-weight-bold">{{ t("common.origin") }}</div>
+                        <div class="text-subtitle1 text-weight-bold">{{ t("artists.origin") }}</div>
 
                         <q-input v-model="form.city" :label="t('common.city')" outlined dense />
 
@@ -282,6 +285,9 @@ import { useI18n } from "vue-i18n";
 
 import { useArtistStore, type Artist, type ArtistInsert } from "@/stores/artists";
 import { useAuthStore } from "@/stores/auth";
+import { useRouter } from "vue-router";
+
+const router = useRouter();
 
 const $q = useQuasar();
 const artistStore = useArtistStore();

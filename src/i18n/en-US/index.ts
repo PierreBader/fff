@@ -63,6 +63,7 @@ export default {
         descriptionLabel: "Description",
         pictureLargeURL: "Main image URL",
         thumbnailURL: "Thumbnail URL",
+        notFound: "Unknown venue",
     },
     users: {
         entityName: "Users",
@@ -97,6 +98,7 @@ export default {
         style: "Type / Genre",
         styleMandatory: "Type is required",
         origin: "Origin",
+        notFound: "Unknown artist",
     },
     common: {
         name: "Name",
@@ -123,5 +125,6 @@ export default {
         pictureLargeURL: "Main image URL",
         thumbnailURL: "Thumbnail URL",
         administration: "Administration",
+        back: "Back",
     },
 };

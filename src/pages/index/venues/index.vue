@@ -55,7 +55,10 @@
         >
             <template #body-cell-name="props">
                 <q-td :props="props">
-                    <div class="row items-center no-wrap q-gutter-sm">
+                    <div
+                        class="row items-center no-wrap q-gutter-sm cursor-pointer"
+                        @click="router.push(`/venues/${props.row.id}`)"
+                    >
                         <q-avatar rounded size="48px">
                             <q-img
                                 v-if="props.row.thumbnail_url || props.row.picture_large_url"
@@ -316,6 +319,9 @@ import { useI18n } from "vue-i18n";
 
 import { useVenueStore, type Venue, type VenueInsert } from "@/stores/venues";
 import { useAuthStore } from "@/stores/auth";
+import { useRouter } from "vue-router";
+
+const router = useRouter();
 
 const $q = useQuasar();
 const venueStore = useVenueStore();
