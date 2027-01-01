@@ -2,8 +2,7 @@
     <q-page padding>
         <div class="row items-center justify-between q-mb-lg">
             <div>
-                <div class="text-h4">{{ t("artists.entityName") }}</div>
-                <div class="text-grey-7">{{ t("artists.entityDescription") }}</div>
+                <div class="text-h4">{{ t("artists.entityDescription") }}</div>
             </div>
 
             <div>
@@ -279,6 +278,12 @@
 </template>
 
 <script setup lang="ts">
+definePage({
+    meta: {
+        titleKey: "artists.entityName",
+    },
+});
+
 import { computed, onMounted, reactive, ref } from "vue";
 import { useQuasar } from "quasar";
 import { useI18n } from "vue-i18n";

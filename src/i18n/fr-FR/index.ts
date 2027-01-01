@@ -65,6 +65,7 @@ export default {
         nameMandatory: "Le nom est obligatoire",
         descriptionLabel: "Description",
         notFound: "Lieu inconnu",
+        details: "Details du lieu",
     },
     users: {
         entityName: "Utilisateurs",
@@ -100,6 +101,7 @@ export default {
         styleMandatory: "Le type est obligatoire",
         origin: "Origine",
         notFound: "Artiste inconnu",
+        details: "Details de l'artiste",
     },
     common: {
         name: "Nom",
@@ -127,5 +129,6 @@ export default {
         thumbnailURL: "URL de la miniature",
         administration: "Administration",
         back: "Retour",
+        home: "Accueil",
     },
 };

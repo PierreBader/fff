@@ -1,8 +1,17 @@
 <template>
-    <div class="radar-background">
+    <div class="radar-background" :class="{ minimized: props.minimized }">
         <svg
             class="radar-svg"
-            :viewBox="'-' + WIDTH / 2 + ' -' + HEIGHT / 2 + ' ' + WIDTH + ' ' + HEIGHT"
+            :viewBox="
+                '-' +
+                params.width / 2 +
+                ' -' +
+                params.height / 2 +
+                ' ' +
+                params.width +
+                ' ' +
+                params.height
+            "
             preserveAspectRatio="xMidYMid slice"
         >
             <g
@@ -24,13 +33,7 @@
                     {{ particle.value }}
                 </text>
 
-                <circle
-                    v-else
-                    class="particle-dot"
-                    cx="0"
-                    cy="0"
-                    :r="particle.isLogo ? 4 : particle.radius"
-                />
+                <circle v-else class="particle-dot" cx="0" cy="0" :r="particle.radius" />
             </g>
 
             <circle
@@ -50,18 +53,7 @@
 </template>
 
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from "vue";
-
-const WIDTH = 3000;
-const MINX = -1500;
-const MAXX = 1500;
-const HEIGHT = 1500;
-const MINY = -750;
-const MAXY = 750;
-const DECORATIVE_PARTICLES = 250;
-const CONVERGENCE_DURATION = 2000;
-const CONVERGENCE_STAGGER = 30;
-const LETTER_PROBABILITY = 0.25;
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 
 type LogoLetter = {
     type: "letter";
@@ -222,6 +214,7 @@ interface Particle {
 
 const particles = ref<Particle[]>([]);
 const animationState = ref<"idle" | "converging" | "logo">("idle");
+const props = defineProps({ minimized: Boolean });
 
 let animationFrame = 0;
 let lastTime = 0;
@@ -229,6 +222,47 @@ let convergenceStart = 0;
 
 let animationPromise: Promise<void> | null = null;
 let animationResolve: (() => void) | null = null;
+
+const params = computed(() => {
+    if (!props.minimized)
+        return {
+            width: 3000,
+            minX: -1500,
+            maxX: 1500,
+            height: 1500,
+            minY: -750,
+            maxY: 750,
+            decorativeParticles: 150,
+            convergenceDuration: 2000,
+            convergenceStagger: 30,
+            letterProbability: 0.25,
+            margin: 40,
+            minSpeed: 4,
+            maxSpeed: 12,
+            dotMinRadius: 3,
+            dotMaxRadius: 5,
+            dotLogoRadius: 4,
+        };
+    else
+        return {
+            width: 200,
+            minX: -100,
+            maxX: 100,
+            height: 200,
+            minY: -100,
+            maxY: 100,
+            decorativeParticles: 80,
+            convergenceDuration: 2000,
+            convergenceStagger: 30,
+            letterProbability: 0.2,
+            margin: 10,
+            minSpeed: 1,
+            maxSpeed: 5,
+            dotMinRadius: 0.8,
+            dotMaxRadius: 1.8,
+            dotLogoRadius: 1.2,
+        };
+});
 
 function random(min: number, max: number): number {
     return Math.random() * (max - min) + min;
@@ -259,24 +293,32 @@ function createParticle(
             value = logoElement.value;
         }
     } else {
-        type = Math.random() < LETTER_PROBABILITY ? "letter" : "dot";
+        type = Math.random() < params.value.letterProbability ? "letter" : "dot";
 
         if (type === "letter") {
             value = randomLetter();
         }
     }
 
-    const x = random(MINX + 40, MAXX - 40);
-    const y = random(MINY + 40, MAXY - 40);
+    const x = random(
+        params.value.minX + params.value.margin,
+        params.value.maxX - params.value.margin,
+    );
+    const y = random(
+        params.value.minY + params.value.margin,
+        params.value.maxY - params.value.margin,
+    );
 
     const angle = random(0, Math.PI * 2);
 
-    const speed = random(4, 12);
+    const speed = random(params.value.minSpeed, params.value.maxSpeed);
 
     const vx = Math.cos(angle) * speed;
     const vy = Math.sin(angle) * speed;
 
-    const radius = random(3, 5);
+    const radius = isLogo
+        ? params.value.dotLogoRadius
+        : random(params.value.dotMinRadius, params.value.dotMaxRadius);
 
     return {
         id,
@@ -289,7 +331,7 @@ function createParticle(
         rotation: random(-20, 20),
         rotationSpeed: random(-2, 2),
         radius,
-        opacity: random(0.2, 0.7),
+        opacity: random(0.2, 0.5),
         isLogo,
         startX: x,
         startY: y,
@@ -297,7 +339,7 @@ function createParticle(
         targetX: logoElement?.x ?? x,
         targetY: logoElement?.y ?? y,
         targetRotation: 0,
-        convergenceDelay: logoIndex * CONVERGENCE_STAGGER,
+        convergenceDelay: logoIndex * params.value.convergenceStagger,
     };
 }
 
@@ -308,7 +350,7 @@ function createParticles() {
         result.push(createParticle(index, true, logoElement, index));
     });
 
-    for (let i = 0; i < DECORATIVE_PARTICLES; i++) {
+    for (let i = 0; i < params.value.decorativeParticles; i++) {
         result.push(createParticle(LOGO.length + i));
     }
 
@@ -329,20 +371,20 @@ function moveIdle(particle: Particle, seconds: number): void {
 
     particle.rotation += particle.rotationSpeed * seconds;
 
-    if (particle.x < MINX - 100) {
-        particle.x = MAXX + 100;
+    if (particle.x < params.value.minX - params.value.margin * 2) {
+        particle.x = params.value.maxX + params.value.margin * 2;
     }
 
-    if (particle.x > MAXX + 100) {
-        particle.x = MINX - 100;
+    if (particle.x > params.value.maxX + params.value.margin * 2) {
+        particle.x = params.value.minX - params.value.margin * 2;
     }
 
-    if (particle.y < MINY) {
-        particle.y = MAXY + 100;
+    if (particle.y < params.value.minY) {
+        particle.y = params.value.maxY + params.value.margin * 2;
     }
 
-    if (particle.y > MAXY + 100) {
-        particle.y = MINY - 100;
+    if (particle.y > params.value.maxY + params.value.margin * 2) {
+        particle.y = params.value.minY - params.value.margin * 2;
     }
 }
 
@@ -358,7 +400,7 @@ function updateConvergence(now: number, delta: number) {
 
     for (const particle of particles.value) {
         if (!particle.isLogo) {
-            const fadeProgress = Math.min(elapsed / CONVERGENCE_DURATION, 1);
+            const fadeProgress = Math.min(elapsed / params.value.convergenceDuration, 1);
             const newOpacity = 1 - fadeProgress;
             particle.opacity = Math.min(particle.opacity, newOpacity);
 
@@ -373,7 +415,7 @@ function updateConvergence(now: number, delta: number) {
             continue;
         }
 
-        const progress = Math.min(localElapsed / CONVERGENCE_DURATION, 1);
+        const progress = Math.min(localElapsed / params.value.convergenceDuration, 1);
         const eased = easeInOutQuint(progress);
 
         particle.x = particle.startX + (particle.targetX - particle.startX) * eased;
@@ -512,6 +554,13 @@ onBeforeUnmount(() => {
     user-select: none;
 }
 
+.radar-background.minimized .particle-letter {
+    font-size: 20px;
+}
+.radar-background.minimized .particle-dot {
+    font-size: 20px;
+}
+
 .particle-dot {
     fill: #fff;
 }
@@ -563,9 +612,9 @@ onBeforeUnmount(() => {
     pointer-events: auto;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 600px) {
     .particle-letter {
-        font-size: 130px;
+        font-size: 12vw;
     }
 }
 </style>

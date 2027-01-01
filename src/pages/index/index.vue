@@ -15,6 +15,12 @@
 </template>
 
 <script setup lang="ts">
+definePage({
+    meta: {
+        titleKey: "common.home",
+    },
+});
+
 import { useRouter } from "vue-router";
 import { useAuthStore } from "@/stores/auth";
 

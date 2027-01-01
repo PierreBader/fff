@@ -99,6 +99,7 @@ export default defineConfig((ctx) => {
             // vueDevtools: true,
             // https: true,
             open: true, // opens browser window automatically
+            allowedHosts: [".tunnelmole.net"],
         },
 
         // https://v2.quasar.dev/quasar-cli-vite/quasar-config-file#framework
