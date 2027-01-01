@@ -179,6 +179,12 @@
 </template>
 
 <script setup lang="ts">
+definePage({
+    meta: {
+        titleKey: "artists.details",
+    },
+});
+
 import { computed, onMounted, ref } from "vue";
 import { useRoute } from "vue-router";
 import { useQuasar } from "quasar";

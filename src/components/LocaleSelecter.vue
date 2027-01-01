@@ -1,6 +1,5 @@
 <template>
     <q-select
-        class="dark-background"
         v-model="locale"
         :options="localeOptions"
         :label="t('lang.label')"
@@ -35,9 +34,9 @@ const localeOptions = computed(() => [
     min-width: 150px;
 }
 
-.dark-background .q-field__label,
-.dark-background .q-select__dropdown-icon,
-.dark-background .q-select__selected-value {
+.hero .q-field__label,
+.hero .q-select__dropdown-icon,
+.hero .q-select__selected-value {
     color: white;
 }
 </style>

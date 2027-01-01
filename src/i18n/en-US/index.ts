@@ -64,6 +64,7 @@ export default {
         pictureLargeURL: "Main image URL",
         thumbnailURL: "Thumbnail URL",
         notFound: "Unknown venue",
+        details: "Details of venue",
     },
     users: {
         entityName: "Users",
@@ -99,6 +100,7 @@ export default {
         styleMandatory: "Type is required",
         origin: "Origin",
         notFound: "Unknown artist",
+        details: "Details of the artist",
     },
     common: {
         name: "Name",
@@ -126,5 +128,7 @@ export default {
         thumbnailURL: "Thumbnail URL",
         administration: "Administration",
         back: "Back",
+        home: "Home",
+        error404: "Oops. Nothing here...",
     },
 };
