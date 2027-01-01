@@ -130,5 +130,6 @@ export default {
         administration: "Administration",
         back: "Retour",
         home: "Accueil",
+        error404: "Oups ! Y'a rien par ici...",
     },
 };
