@@ -68,6 +68,7 @@ export default {
         pictureLargeURL: "URL des Hauptbildes",
         thumbnailURL: "URL des Vorschaubildes",
         notFound: "Veranstaltungsort nicht gefunden",
+        details: "Details zum Veranstaltungsort",
     },
     users: {
         entityName: "Benutzer",
@@ -103,6 +104,7 @@ export default {
         styleMandatory: "Der Typ ist erforderlich",
         origin: "Herkunft",
         notFound: "Künstler nicht gefunden",
+        details: "Künstlerdetails",
     },
     common: {
         name: "Name",
@@ -129,5 +131,7 @@ export default {
         pictureLargeURL: "URL des Hauptbildes",
         thumbnailURL: "URL des Vorschaubildes",
         administration: "Verwaltung",
+        home: "Startseite",
+        error404: "Hoppla! Hier gibt es nichts...",
     },
 };
