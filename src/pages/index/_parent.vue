@@ -136,6 +136,7 @@ const toolbarTitle = computed(() => {
 .logoRadar {
     background-color: black;
     color: white;
+    border-radius: 5px;
 }
 .drawerHeaderCenter {
     top: 100px;

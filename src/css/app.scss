@@ -1,1 +1,9 @@
 // app global css
+
+:root {
+    --radar-primary-light: color-mix(in srgb, var(--q-primary), white 30%);
+    --radar-primary-dark: color-mix(in srgb, var(--q-primary), black 40%);
+
+    --radar-secondary-light: color-mix(in srgb, var(--q-secondary), white 30%);
+    --radar-secondary-dark: color-mix(in srgb, var(--q-secondary), black 40%);
+}

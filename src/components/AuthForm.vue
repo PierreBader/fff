@@ -177,7 +177,7 @@ async function handleSubmit() {
 .hero {
     padding: 32px;
     color: white;
-    background: linear-gradient(135deg, #1976d2 0%, #3949ab 100%);
+    background: linear-gradient(135deg, var(--q-primary), var(--radar-primary-dark));
 }
 
 @media (max-width: 600px) {
